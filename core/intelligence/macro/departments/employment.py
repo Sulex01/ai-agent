@@ -348,7 +348,7 @@ class EmploymentDepartment(BaseEconomicDepartment):
         # Commodities
         impacts.append(AssetImpact(asset_id=Commodity.GOLD.value, bias=SignalDirection.BEARISH if is_hawkish else SignalDirection.BULLISH, reasoning="Real yields pressure non-yielding gold."))
         impacts.append(AssetImpact(asset_id=Commodity.SILVER.value, bias=SignalDirection.BEARISH if is_hawkish else SignalDirection.BULLISH, reasoning="Correlated to gold response."))
-        impacts.append(AssetImpact(asset_id=Commodity.WTI_CRUDE.value, bias=SignalDirection.BULLISH if snapshot.recession_risk == "Low" else SignalDirection.BEARISH, reasoning=f"Oil pricing in {snapshot.recession_risk} recession risk based on labor cycle."))
+        impacts.append(AssetImpact(asset_id=Commodity.OIL_WTI.value, bias=SignalDirection.BULLISH if snapshot.recession_risk == "Low" else SignalDirection.BEARISH, reasoning=f"Oil pricing in {snapshot.recession_risk} recession risk based on labor cycle."))
         
         # Equities
         impacts.append(AssetImpact(asset_id="SP500", bias=SignalDirection.BEARISH if is_hawkish else SignalDirection.BULLISH, reasoning="Discount rates dominate valuation models."))
