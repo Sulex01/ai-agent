@@ -60,9 +60,17 @@ class EconomicIndicator(str, Enum):
     NFP                 = "NFP"                   # Nonfarm Payrolls
     UNEMPLOYMENT_RATE   = "UNEMPLOYMENT_RATE"
     AHE                 = "AHE"                   # Average Hourly Earnings
+    ECI                 = "ECI"                   # Employment Cost Index
     EMPLOYMENT_CHANGE   = "EMPLOYMENT_CHANGE"
-    JOBLESS_CLAIMS      = "JOBLESS_CLAIMS"
+    JOBLESS_CLAIMS      = "JOBLESS_CLAIMS"        # Initial Claims
+    CONTINUING_CLAIMS   = "CONTINUING_CLAIMS"
+    ADP_EMPLOYMENT      = "ADP_EMPLOYMENT"
     JOB_OPENINGS        = "JOB_OPENINGS"           # JOLTS
+    JOLTS_QUITS         = "JOLTS_QUITS"
+    JOLTS_HIRES         = "JOLTS_HIRES"
+    CHALLENGER_JOB_CUTS = "CHALLENGER_JOB_CUTS"
+    PRODUCTIVITY        = "PRODUCTIVITY"
+    UNIT_LABOR_COSTS    = "UNIT_LABOR_COSTS"
 
     # Manufacturing / Services
     PMI_MANUFACTURING   = "PMI_MANUFACTURING"
@@ -364,6 +372,20 @@ INDICATOR_REGISTRY: dict[EconomicIndicator, IndicatorMetadata] = {
         description="Wage inflation proxy — critical for Fed's inflation outlook.",
         release_source="BLS",
     ),
+    EconomicIndicator.ECI: IndicatorMetadata(
+        indicator=EconomicIndicator.ECI,
+        display_name="Employment Cost Index",
+        short_name="ECI",
+        category=IndicatorCategory.EMPLOYMENT,
+        importance=IndicatorImportance.TIER_1,
+        frequency=IndicatorFrequency.QUARTERLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LAGGING,
+        typical_market_impact=MarketImpactLevel.HIGH,
+        affected_asset_classes=_ALL_CLASSES,
+        description="Broadest measure of labor costs. Closely watched by the Fed.",
+        release_source="BLS",
+    ),
     EconomicIndicator.EMPLOYMENT_CHANGE: IndicatorMetadata(
         indicator=EconomicIndicator.EMPLOYMENT_CHANGE,
         display_name="Employment Change",
@@ -390,6 +412,32 @@ INDICATOR_REGISTRY: dict[EconomicIndicator, IndicatorMetadata] = {
         affected_asset_classes=_FOREX_BONDS,
         release_source="US Department of Labor",
     ),
+    EconomicIndicator.CONTINUING_CLAIMS: IndicatorMetadata(
+        indicator=EconomicIndicator.CONTINUING_CLAIMS,
+        display_name="Continuing Jobless Claims",
+        short_name="Continuing Claims",
+        category=IndicatorCategory.EMPLOYMENT,
+        importance=IndicatorImportance.TIER_2,
+        frequency=IndicatorFrequency.WEEKLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.COINCIDENT,
+        typical_market_impact=MarketImpactLevel.MEDIUM,
+        affected_asset_classes=_FOREX_BONDS,
+        release_source="US Department of Labor",
+    ),
+    EconomicIndicator.ADP_EMPLOYMENT: IndicatorMetadata(
+        indicator=EconomicIndicator.ADP_EMPLOYMENT,
+        display_name="ADP Nonfarm Employment Change",
+        short_name="ADP Employment",
+        category=IndicatorCategory.EMPLOYMENT,
+        importance=IndicatorImportance.TIER_2,
+        frequency=IndicatorFrequency.MONTHLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LEADING,
+        typical_market_impact=MarketImpactLevel.MEDIUM,
+        affected_asset_classes=_FOREX_BONDS_EQ,
+        release_source="ADP",
+    ),
     EconomicIndicator.JOB_OPENINGS: IndicatorMetadata(
         indicator=EconomicIndicator.JOB_OPENINGS,
         display_name="Job Openings and Labor Turnover Survey (JOLTS)",
@@ -401,6 +449,73 @@ INDICATOR_REGISTRY: dict[EconomicIndicator, IndicatorMetadata] = {
         lead_lag=LeadLagClassification.LEADING,
         typical_market_impact=MarketImpactLevel.MEDIUM,
         affected_asset_classes=_FOREX_BONDS,
+        release_source="BLS",
+    ),
+    EconomicIndicator.JOLTS_QUITS: IndicatorMetadata(
+        indicator=EconomicIndicator.JOLTS_QUITS,
+        display_name="JOLTS Quits Rate",
+        short_name="JOLTS Quits",
+        category=IndicatorCategory.EMPLOYMENT,
+        importance=IndicatorImportance.TIER_2,
+        frequency=IndicatorFrequency.MONTHLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LEADING,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=_FOREX_BONDS,
+        description="Measures workers' willingness or ability to leave jobs.",
+        release_source="BLS",
+    ),
+    EconomicIndicator.JOLTS_HIRES: IndicatorMetadata(
+        indicator=EconomicIndicator.JOLTS_HIRES,
+        display_name="JOLTS Hires Rate",
+        short_name="JOLTS Hires",
+        category=IndicatorCategory.EMPLOYMENT,
+        importance=IndicatorImportance.TIER_2,
+        frequency=IndicatorFrequency.MONTHLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.COINCIDENT,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=_FOREX_BONDS,
+        release_source="BLS",
+    ),
+    EconomicIndicator.CHALLENGER_JOB_CUTS: IndicatorMetadata(
+        indicator=EconomicIndicator.CHALLENGER_JOB_CUTS,
+        display_name="Challenger Job Cuts",
+        short_name="Challenger Job Cuts",
+        category=IndicatorCategory.EMPLOYMENT,
+        importance=IndicatorImportance.TIER_3,
+        frequency=IndicatorFrequency.MONTHLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LEADING,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=_FOREX_BONDS,
+        release_source="Challenger, Gray & Christmas",
+    ),
+    EconomicIndicator.PRODUCTIVITY: IndicatorMetadata(
+        indicator=EconomicIndicator.PRODUCTIVITY,
+        display_name="Nonfarm Productivity",
+        short_name="Productivity",
+        category=IndicatorCategory.EMPLOYMENT,
+        importance=IndicatorImportance.TIER_2,
+        frequency=IndicatorFrequency.QUARTERLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LAGGING,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=_FOREX_BONDS_EQ,
+        release_source="BLS",
+    ),
+    EconomicIndicator.UNIT_LABOR_COSTS: IndicatorMetadata(
+        indicator=EconomicIndicator.UNIT_LABOR_COSTS,
+        display_name="Unit Labor Costs",
+        short_name="Unit Labor Costs",
+        category=IndicatorCategory.INFLATION,
+        importance=IndicatorImportance.TIER_2,
+        frequency=IndicatorFrequency.QUARTERLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LAGGING,
+        typical_market_impact=MarketImpactLevel.MEDIUM,
+        affected_asset_classes=_FOREX_BONDS,
+        description="Ratio of hourly compensation to labor productivity. Strong inflation signal.",
         release_source="BLS",
     ),
 
