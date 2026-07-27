@@ -59,6 +59,9 @@ class IntelligenceGraph:
         src = str(source).strip().upper()
         tgt = str(target).strip().upper()
 
+        self.add_node(src)
+        self.add_node(tgt)
+
         self.edges[src].append({
             "target": tgt,
             "relation": str(relation).strip(),
@@ -163,3 +166,42 @@ Text:
         except Exception as e:
             logger.error(f"[IntelligenceGraph] Unexpected error: {e}")
             return []
+
+    def ingest_analysis(self, text, ask_llm_fn):
+        """Extract relationships from analysis text and populate the graph."""
+        return self.extract_relationships(text, ask_llm_fn)
+
+    def export(self):
+        """Export graph in CIA-compatible snapshot format for the web UI."""
+        import time
+
+        nodes = []
+        for name, meta in self.nodes.items():
+            nodes.append({
+                "name": name,
+                "value": meta.get("weight", 1.0),
+                "type": meta.get("type", "entity"),
+                "updated_at": time.time(),
+            })
+
+        links = []
+        for source, edges in self.edges.items():
+            for edge in edges:
+                links.append({
+                    "source": source,
+                    "target": edge["target"],
+                    "strength": edge.get("strength", 1.0),
+                    "relation": edge.get("relation", "related"),
+                    "timestamp": time.time(),
+                })
+
+        return {"nodes": nodes, "links": links}
+
+    def sync_to_cia_graph(self, cia_graph):
+        """Push current thread-local graph state into the global CIA graph."""
+        for name, meta in self.nodes.items():
+            cia_graph.update_node(name, meta.get("weight", 1.0))
+
+        for source, edges in self.edges.items():
+            for edge in edges:
+                cia_graph.add_link(source, edge["target"], edge.get("strength", 1.0))

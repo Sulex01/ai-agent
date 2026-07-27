@@ -1,9 +1,10 @@
-# tools/signal_engine.py
+"""Market bias assessment — explains directional context, not trade signals."""
 
-from typing import Dict
+from typing import Dict, List
 
 
 class SignalEngine:
+    """Assesses market bias from quantitative inputs. FIOS does not generate trade signals."""
 
     def generate_signal(
         self,
@@ -11,105 +12,54 @@ class SignalEngine:
         ewma_slow,
         z_score,
         sentiment,
-        atr
-    ):
-
+        atr,
+    ) -> Dict:
         score = 0
-
-        reasons = []
-
-        # =====================
-        # TREND
-        # =====================
+        reasons: List[str] = []
 
         if ewma_fast > ewma_slow:
             score += 2
-            reasons.append(
-                "Bullish trend confirmed"
-            )
-
+            reasons.append("Bullish trend structure observed")
         else:
             score -= 2
-            reasons.append(
-                "Bearish trend confirmed"
-            )
-
-        # =====================
-        # Z SCORE
-        # =====================
+            reasons.append("Bearish trend structure observed")
 
         if z_score < -2:
             score += 2
-            reasons.append(
-                "Deep oversold condition"
-            )
-
+            reasons.append("Deep oversold conditions — potential mean reversion context")
         elif z_score > 2:
             score -= 2
-            reasons.append(
-                "Deep overbought condition"
-            )
-
-        # =====================
-        # SENTIMENT
-        # =====================
+            reasons.append("Deep overbought conditions — potential mean reversion context")
 
         if sentiment > 0.3:
             score += 1
-            reasons.append(
-                "Positive sentiment"
-            )
-
+            reasons.append("Positive market sentiment")
         elif sentiment < -0.3:
             score -= 1
-            reasons.append(
-                "Negative sentiment"
-            )
-
-        # =====================
-        # ATR
-        # =====================
+            reasons.append("Negative market sentiment")
 
         if atr > 0:
-
             if atr > 0.05:
-                reasons.append(
-                    "High volatility"
-                )
-
+                reasons.append("Elevated volatility — event risk may be elevated")
             else:
-                reasons.append(
-                    "Normal volatility"
-                )
-
-        # =====================
-        # DECISION
-        # =====================
+                reasons.append("Normal volatility range")
 
         if score >= 3:
-
-            signal = "STRONG BUY"
-
+            bias = "STRONG BULLISH"
         elif score >= 1:
-
-            signal = "BUY"
-
+            bias = "BULLISH"
         elif score <= -3:
-
-            signal = "STRONG SELL"
-
+            bias = "STRONG BEARISH"
         elif score <= -1:
-
-            signal = "SELL"
-
+            bias = "BEARISH"
         else:
-
-            signal = "NEUTRAL"
+            bias = "NEUTRAL"
 
         return {
-            "signal": signal,
+            "bias": bias,
+            "signal": bias,  # backward compat alias
             "score": score,
-            "reasons": reasons
+            "reasons": reasons,
         }
 
 

@@ -11,7 +11,7 @@ Gold weakens.
 
 relations = graph.ingest_analysis(
     text,
-    ask_gemini
+    ask_llm
 )
 
 print(relations)

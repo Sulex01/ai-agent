@@ -135,7 +135,7 @@ CONTENT:
     # STEP 7 - SIGNAL ENGINE (NOW CONNECTED TO REAL DATA)
     # ==========================
 
-    print("\n[STEP 7] Generating market signal...\n")
+    print("\n[STEP 7] Generating market bias assessment...\n")
 
     # We derive quant inputs from macro + verified intelligence where possible
 
@@ -154,7 +154,7 @@ CONTENT:
     sentiment = (fear_greed - 50) / 100
     atr = abs(btc_dom - 50) / 100
 
-    signal_data = signal_engine.generate_signal(
+    bias_data = signal_engine.generate_signal(
         ewma_fast=ewma_fast,
         ewma_slow=ewma_slow,
         z_score=z_score,
@@ -166,7 +166,7 @@ CONTENT:
     # STEP 8 - DECISION ENGINE
     # ==========================
 
-    print("\n[STEP 8] Decision engine...\n")
+    print("\n[STEP 8] Scenario assessment engine...\n")
 
     risk_data = {
         "macro_risk": regime,
@@ -174,8 +174,8 @@ CONTENT:
         "fear_greed": fear_greed
     }
 
-    decision = decision_engine.build_decision(
-        signal_data=signal_data,
+    assessment = decision_engine.build_decision(
+        signal_data=bias_data,
         regime_data={
             "regime": regime
         },
@@ -200,11 +200,11 @@ MEMORY:
 MACRO CONTEXT:
 {macro_context} 
 
-SIGNAL DATA:
-{signal_data}
+BIAS DATA (market bias assessment):
+{bias_data}
 
-DECISION:
-{decision}
+SCENARIO ASSESSMENT:
+{assessment}
 
 VERIFIED EVIDENCE:
 {verified_text}
@@ -223,9 +223,9 @@ OUTPUT:
 # Executive Summary
 # Macro Regime Analysis
 # Evidence Summary
-# Signal Interpretation
+# Bias Interpretation
 # Risk Analysis
-# Final Decision Context
+# Scenario Assessment Context
 # Confidence Assessment
 """
 
@@ -250,8 +250,8 @@ Question:
 Report:
 {report}
 
-Decision:
-{decision}
+Assessment:
+{assessment}
 """,
             metadata={
                 "confidence": confidence["score"],

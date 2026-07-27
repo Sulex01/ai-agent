@@ -1,9 +1,4 @@
-from tools.intelligence_graph import IntelligenceGraph
-
-graph = IntelligenceGraph()
-
 from dotenv import load_dotenv
-import os
 
 from tools.research_engine import research
 

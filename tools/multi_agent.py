@@ -9,6 +9,7 @@ from tools.intelligence_graph import IntelligenceGraph
 from tools.evidence_engine import evidence_engine
 from tools.verification_agent import verify_evidence
 from tools.confidence_engine import calculate_confidence
+from tools.cia_graph import graph as cia_graph
 
 # Initialize institutional logger
 system_logger = logging.getLogger("ResearchEngine")
@@ -237,11 +238,13 @@ Level: {confidence.get('label', 'LOW')}
         f"confidence={confidence.get('label', 'LOW')}"
     )
 
-    # Return structure matching your exact original downstream consumer schemas
+    graph.sync_to_cia_graph(cia_graph)
+    graph_data = graph.export()
+
     return {
         "result": final_report,
         "logs": thread_logger.get_logs(),
-        "graph": graph.export(),
+        "graph": graph_data,
         "raw_market": market,
         "confidence": confidence,
         "verified_evidence": verified
