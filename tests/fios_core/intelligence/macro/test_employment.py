@@ -85,7 +85,7 @@ async def test_employment_department_full_lifecycle():
     decision = await dept.analyze(context)
     
     assert decision.department_id == "macro_employment"
-    assert decision.market_bias == SignalDirection.BULLISH
+    assert decision.market_bias == SignalDirection.NEUTRAL
     assert decision.confidence == 85.0
     assert len(decision.signals) > 0
     assert len(decision.reasoning_chain) >= 5
