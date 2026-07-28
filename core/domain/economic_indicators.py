@@ -80,12 +80,25 @@ class EconomicIndicator(str, Enum):
     ISM_SERVICES        = "ISM_SERVICES"
     DURABLE_GOODS       = "DURABLE_GOODS"
 
-    # Housing
+    # Housing & Real Estate
     HOUSING_STARTS      = "HOUSING_STARTS"
     BUILDING_PERMITS    = "BUILDING_PERMITS"
     EXISTING_HOME_SALES = "EXISTING_HOME_SALES"
     PENDING_HOME_SALES  = "PENDING_HOME_SALES"
+    NEW_HOME_SALES      = "NEW_HOME_SALES"
     CASE_SHILLER        = "CASE_SHILLER"
+    FHFA_HOUSE_PRICE_INDEX = "FHFA_HOUSE_PRICE_INDEX"
+    MEDIAN_HOME_PRICE   = "MEDIAN_HOME_PRICE"
+    MORTGAGE_APPLICATIONS = "MORTGAGE_APPLICATIONS"
+    MORTGAGE_REFINANCE_INDEX = "MORTGAGE_REFINANCE_INDEX"
+    MORTGAGE_RATE_30Y   = "MORTGAGE_RATE_30Y"
+    MORTGAGE_RATE_15Y   = "MORTGAGE_RATE_15Y"
+    MORTGAGE_SPREAD     = "MORTGAGE_SPREAD"
+    CONSTRUCTION_SPENDING = "CONSTRUCTION_SPENDING"
+    MONTHS_OF_SUPPLY    = "MONTHS_OF_SUPPLY"
+    HOME_INVENTORY      = "HOME_INVENTORY"
+    HOUSING_AFFORDABILITY_INDEX = "HOUSING_AFFORDABILITY_INDEX"
+    RESIDENTIAL_INVESTMENT = "RESIDENTIAL_INVESTMENT"
 
     # Confidence
     CONSUMER_CONFIDENCE = "CONSUMER_CONFIDENCE"
@@ -665,6 +678,175 @@ INDICATOR_REGISTRY: dict[EconomicIndicator, IndicatorMetadata] = {
         typical_market_impact=MarketImpactLevel.LOW,
         affected_asset_classes=[AssetClass.BONDS, AssetClass.EQUITIES],
         release_source="S&P / CoreLogic",
+    ),
+    EconomicIndicator.NEW_HOME_SALES: IndicatorMetadata(
+        indicator=EconomicIndicator.NEW_HOME_SALES,
+        display_name="New Home Sales",
+        short_name="New Home Sales",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_3,
+        frequency=IndicatorFrequency.MONTHLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LEADING,
+        typical_market_impact=MarketImpactLevel.MEDIUM,
+        affected_asset_classes=[AssetClass.FOREX, AssetClass.EQUITIES],
+        release_source="US Census Bureau",
+    ),
+    EconomicIndicator.FHFA_HOUSE_PRICE_INDEX: IndicatorMetadata(
+        indicator=EconomicIndicator.FHFA_HOUSE_PRICE_INDEX,
+        display_name="FHFA House Price Index",
+        short_name="FHFA HPI",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_3,
+        frequency=IndicatorFrequency.MONTHLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LAGGING,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=[AssetClass.BONDS, AssetClass.EQUITIES],
+        release_source="Federal Housing Finance Agency",
+    ),
+    EconomicIndicator.MEDIAN_HOME_PRICE: IndicatorMetadata(
+        indicator=EconomicIndicator.MEDIAN_HOME_PRICE,
+        display_name="Median Home Price",
+        short_name="Median Home Price",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_3,
+        frequency=IndicatorFrequency.MONTHLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LAGGING,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=[AssetClass.EQUITIES],
+        release_source="National Association of Realtors",
+    ),
+    EconomicIndicator.MORTGAGE_APPLICATIONS: IndicatorMetadata(
+        indicator=EconomicIndicator.MORTGAGE_APPLICATIONS,
+        display_name="MBA Mortgage Applications",
+        short_name="Mortgage Apps",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_3,
+        frequency=IndicatorFrequency.WEEKLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LEADING,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=[AssetClass.BONDS, AssetClass.EQUITIES],
+        release_source="Mortgage Bankers Association",
+    ),
+    EconomicIndicator.MORTGAGE_REFINANCE_INDEX: IndicatorMetadata(
+        indicator=EconomicIndicator.MORTGAGE_REFINANCE_INDEX,
+        display_name="MBA Refinance Index",
+        short_name="Refi Index",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_3,
+        frequency=IndicatorFrequency.WEEKLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LEADING,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=[AssetClass.BONDS, AssetClass.EQUITIES],
+        release_source="Mortgage Bankers Association",
+    ),
+    EconomicIndicator.MORTGAGE_RATE_30Y: IndicatorMetadata(
+        indicator=EconomicIndicator.MORTGAGE_RATE_30Y,
+        display_name="30-Year Fixed Rate Mortgage Average",
+        short_name="30Y Mortgage Rate",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_2,
+        frequency=IndicatorFrequency.WEEKLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LEADING,
+        typical_market_impact=MarketImpactLevel.MEDIUM,
+        affected_asset_classes=[AssetClass.BONDS, AssetClass.EQUITIES],
+        release_source="Freddie Mac",
+    ),
+    EconomicIndicator.MORTGAGE_RATE_15Y: IndicatorMetadata(
+        indicator=EconomicIndicator.MORTGAGE_RATE_15Y,
+        display_name="15-Year Fixed Rate Mortgage Average",
+        short_name="15Y Mortgage Rate",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_3,
+        frequency=IndicatorFrequency.WEEKLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LEADING,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=[AssetClass.BONDS, AssetClass.EQUITIES],
+        release_source="Freddie Mac",
+    ),
+    EconomicIndicator.MORTGAGE_SPREAD: IndicatorMetadata(
+        indicator=EconomicIndicator.MORTGAGE_SPREAD,
+        display_name="Mortgage Spread (30Y - 10Y Treasury)",
+        short_name="Mortgage Spread",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_2,
+        frequency=IndicatorFrequency.WEEKLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.COINCIDENT,
+        typical_market_impact=MarketImpactLevel.MEDIUM,
+        affected_asset_classes=[AssetClass.BONDS],
+        release_source="Federal Reserve / Freddie Mac",
+    ),
+    EconomicIndicator.CONSTRUCTION_SPENDING: IndicatorMetadata(
+        indicator=EconomicIndicator.CONSTRUCTION_SPENDING,
+        display_name="Construction Spending",
+        short_name="Construction Spending",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_3,
+        frequency=IndicatorFrequency.MONTHLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.COINCIDENT,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=[AssetClass.EQUITIES],
+        release_source="US Census Bureau",
+    ),
+    EconomicIndicator.MONTHS_OF_SUPPLY: IndicatorMetadata(
+        indicator=EconomicIndicator.MONTHS_OF_SUPPLY,
+        display_name="Months of Housing Supply",
+        short_name="Months of Supply",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_3,
+        frequency=IndicatorFrequency.MONTHLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.COINCIDENT,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=[AssetClass.EQUITIES],
+        release_source="National Association of Realtors / Census",
+    ),
+    EconomicIndicator.HOME_INVENTORY: IndicatorMetadata(
+        indicator=EconomicIndicator.HOME_INVENTORY,
+        display_name="Home Inventory",
+        short_name="Housing Inventory",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_3,
+        frequency=IndicatorFrequency.MONTHLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.COINCIDENT,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=[AssetClass.EQUITIES],
+        release_source="National Association of Realtors / Census",
+    ),
+    EconomicIndicator.HOUSING_AFFORDABILITY_INDEX: IndicatorMetadata(
+        indicator=EconomicIndicator.HOUSING_AFFORDABILITY_INDEX,
+        display_name="Housing Affordability Index",
+        short_name="Affordability Index",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_3,
+        frequency=IndicatorFrequency.MONTHLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.LAGGING,
+        typical_market_impact=MarketImpactLevel.LOW,
+        affected_asset_classes=[AssetClass.EQUITIES],
+        release_source="National Association of Realtors",
+    ),
+    EconomicIndicator.RESIDENTIAL_INVESTMENT: IndicatorMetadata(
+        indicator=EconomicIndicator.RESIDENTIAL_INVESTMENT,
+        display_name="Residential Investment",
+        short_name="Residential Investment",
+        category=IndicatorCategory.HOUSING,
+        importance=IndicatorImportance.TIER_2,
+        frequency=IndicatorFrequency.QUARTERLY,
+        primary_currency=Currency.USD,
+        lead_lag=LeadLagClassification.COINCIDENT,
+        typical_market_impact=MarketImpactLevel.MEDIUM,
+        affected_asset_classes=[AssetClass.EQUITIES, AssetClass.FOREX],
+        release_source="BEA",
     ),
 
     # ── Confidence ────────────────────────────────────────────────────────────

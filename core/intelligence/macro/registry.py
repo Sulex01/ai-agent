@@ -14,6 +14,7 @@ def register_macro_departments() -> AnalysisRegistry:
     registry = AnalysisRegistry()
 
     # Import departments locally to avoid circular dependencies
+    from .departments.central_bank import CentralBankDepartment
     from .departments.consumer_confidence import ConsumerConfidenceDepartment
     from .departments.employment import EmploymentDepartment
     from .departments.gdp import GDPDepartment
@@ -25,6 +26,7 @@ def register_macro_departments() -> AnalysisRegistry:
     from .departments.trade_balance import TradeBalanceDepartment
 
     # Register all internal specialists
+    registry.register(CentralBankDepartment())
     registry.register(ConsumerConfidenceDepartment())
     registry.register(EmploymentDepartment())
     registry.register(GDPDepartment())
