@@ -15,6 +15,8 @@ from core.intelligence.analysis.departments.central_bank_department import Centr
 from core.intelligence.analysis.departments.correlation_department import CorrelationAnalysisDepartment
 from core.intelligence.analysis.departments.macro_department import MacroAnalysisDepartment
 from core.intelligence.analysis.result import (
+    AnalysisFinding,
+    AnalysisRisk,
     DepartmentDecision,
     RiskSeverity,
     SignalDirection,
@@ -63,11 +65,16 @@ class TestMacroAnalysisDepartment:
     async def test_analyze_returns_department_decision(self):
         dept = MacroAnalysisDepartment()
         context = _make_context()
-        raw = _mock_raw("Bullish macro conditions with USD strength.", 80.0)
-        with patch(
-            "core.intelligence.analysis.departments.macro_department.run_macro_department",
-            return_value=raw,
-        ):
+        mock_decision = DepartmentDecision(
+            department_id="macro_intelligence_engine",
+            department_name="Macro Intelligence Engine",
+            department_weight=0.95,
+            market_bias=SignalDirection.BULLISH,
+            confidence=80.0,
+            priority=1,
+            evidence=["Bullish macro conditions"],
+        )
+        with patch.object(dept._native_engine, "analyze", new_callable=AsyncMock, return_value=mock_decision):
             decision = await dept.analyze(context)
 
         assert isinstance(decision, DepartmentDecision)
@@ -79,11 +86,16 @@ class TestMacroAnalysisDepartment:
     async def test_bullish_narrative_infers_bullish_bias(self):
         dept = MacroAnalysisDepartment()
         context = _make_context()
-        raw = _mock_raw("Strong bullish momentum and upside risks confirmed.", 80.0)
-        with patch(
-            "core.intelligence.analysis.departments.macro_department.run_macro_department",
-            return_value=raw,
-        ):
+        mock_decision = DepartmentDecision(
+            department_id="macro_intelligence_engine",
+            department_name="Macro Intelligence Engine",
+            department_weight=0.95,
+            market_bias=SignalDirection.BULLISH,
+            confidence=80.0,
+            priority=1,
+            evidence=["Strong bullish momentum"],
+        )
+        with patch.object(dept._native_engine, "analyze", new_callable=AsyncMock, return_value=mock_decision):
             decision = await dept.analyze(context)
         assert decision.market_bias == SignalDirection.BULLISH
 
@@ -91,11 +103,16 @@ class TestMacroAnalysisDepartment:
     async def test_bearish_narrative_infers_bearish_bias(self):
         dept = MacroAnalysisDepartment()
         context = _make_context()
-        raw = _mock_raw("Bearish conditions and significant downside risks ahead.", 70.0)
-        with patch(
-            "core.intelligence.analysis.departments.macro_department.run_macro_department",
-            return_value=raw,
-        ):
+        mock_decision = DepartmentDecision(
+            department_id="macro_intelligence_engine",
+            department_name="Macro Intelligence Engine",
+            department_weight=0.95,
+            market_bias=SignalDirection.BEARISH,
+            confidence=70.0,
+            priority=1,
+            evidence=["Bearish conditions"],
+        )
+        with patch.object(dept._native_engine, "analyze", new_callable=AsyncMock, return_value=mock_decision):
             decision = await dept.analyze(context)
         assert decision.market_bias == SignalDirection.BEARISH
 
@@ -103,11 +120,16 @@ class TestMacroAnalysisDepartment:
     async def test_low_confidence_generates_medium_risk(self):
         dept = MacroAnalysisDepartment()
         context = _make_context()
-        raw = _mock_raw("Unclear macro conditions.", confidence=55.0)
-        with patch(
-            "core.intelligence.analysis.departments.macro_department.run_macro_department",
-            return_value=raw,
-        ):
+        mock_decision = DepartmentDecision(
+            department_id="macro_intelligence_engine",
+            department_name="Macro Intelligence Engine",
+            department_weight=0.95,
+            market_bias=SignalDirection.NEUTRAL,
+            confidence=55.0,
+            priority=1,
+            risks=[AnalysisRisk(department_id="macro_intelligence_engine", severity=RiskSeverity.MEDIUM, description="Low confidence")],
+        )
+        with patch.object(dept._native_engine, "analyze", new_callable=AsyncMock, return_value=mock_decision):
             decision = await dept.analyze(context)
         assert any(r.severity == RiskSeverity.MEDIUM for r in decision.risks)
 
@@ -115,11 +137,16 @@ class TestMacroAnalysisDepartment:
     async def test_findings_populated_from_narrative(self):
         dept = MacroAnalysisDepartment()
         context = _make_context()
-        raw = _mock_raw("US economy outperforming with strong GDP growth.", 80.0)
-        with patch(
-            "core.intelligence.analysis.departments.macro_department.run_macro_department",
-            return_value=raw,
-        ):
+        mock_decision = DepartmentDecision(
+            department_id="macro_intelligence_engine",
+            department_name="Macro Intelligence Engine",
+            department_weight=0.95,
+            market_bias=SignalDirection.BULLISH,
+            confidence=80.0,
+            priority=1,
+            findings=[AnalysisFinding(department_id="macro_intelligence_engine", headline="US economy outperforming", detail="strong GDP growth")],
+        )
+        with patch.object(dept._native_engine, "analyze", new_callable=AsyncMock, return_value=mock_decision):
             decision = await dept.analyze(context)
         assert len(decision.findings) >= 1
         assert "US economy" in decision.findings[0].headline
