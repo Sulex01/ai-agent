@@ -1,72 +1,50 @@
 import React from 'react';
-import { ExpectationsData } from '../types';
-import { TrendingUp, Target, BarChart2, Flame } from 'lucide-react';
+import type { ExpectationsData } from '../types';
+import { Target, Flame } from 'lucide-react';
 
-interface Props {
-  data: ExpectationsData;
-}
+export const ExpectationsView: React.FC<{ data: ExpectationsData }> = ({ data }) => (
+  <div className="view-stack">
+    <div className="grid-4">
+      <div className="card">
+        <div className="card-label">Surprise Score</div>
+        <div className="card-value-large amber">{data.surprise_score}<span style={{ fontSize: 14 }}>/100</span></div>
+        <div className="card-sub muted">Positive Macro Divergence</div>
+      </div>
+      <div className="card">
+        <div className="card-label">Pricing State</div>
+        <div className="card-value-med emerald">{data.pricing_state}</div>
+        <div className="card-sub muted">Rates & Swaps Aligned</div>
+      </div>
+      <div className="card">
+        <div className="card-label">Mispricing Score</div>
+        <div className="card-value-large blue">{data.mispricing_score}<span style={{ fontSize: 14 }}>/100</span></div>
+        <div className="card-sub muted">Low Arbitrage Gap</div>
+      </div>
+      <div className="card">
+        <div className="card-label">Positioning Bias</div>
+        <div className="card-value-med purple">{data.positioning_bias}</div>
+        <div className="card-sub muted">Institutional Flow Direction</div>
+      </div>
+    </div>
 
-export const ExpectationsView: React.FC<Props> = ({ data }) => {
-  return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="panel-card p-4">
-          <div className="text-xs text-[#8b949e] font-medium mb-1">Surprise Score</div>
-          <div className="text-2xl font-bold text-amber-400 mono">{data.surprise_score}/100</div>
-          <div className="text-[11px] text-[#8b949e] mt-1">Positive Macro Divergence</div>
-        </div>
-
-        <div className="panel-card p-4">
-          <div className="text-xs text-[#8b949e] font-medium mb-1">Pricing State</div>
-          <div className="text-base font-bold text-emerald-400 mono">{data.pricing_state}</div>
-          <div className="text-[11px] text-[#8b949e] mt-1">Rates & Swaps Aligned</div>
-        </div>
-
-        <div className="panel-card p-4">
-          <div className="text-xs text-[#8b949e] font-medium mb-1">Mispricing Score</div>
-          <div className="text-2xl font-bold text-blue-400 mono">{data.mispricing_score}/100</div>
-          <div className="text-[11px] text-[#8b949e] mt-1">Low Arbitrage Gap</div>
-        </div>
-
-        <div className="panel-card p-4">
-          <div className="text-xs text-[#8b949e] font-medium mb-1">Positioning Bias</div>
-          <div className="text-base font-bold text-purple-400 mono">{data.positioning_bias}</div>
-          <div className="text-[11px] text-[#8b949e] mt-1">Institutional Flow Direction</div>
-        </div>
+    <div className="grid-2">
+      <div className="card view-stack" style={{ gap: 14 }}>
+        <div className="section-title"><Target size={15} color="var(--accent-emerald)" /> Consensus & Alignment</div>
+        <div className="list-item">{data.consensus_summary}</div>
+        <div className="list-item" style={{ color: 'var(--text-muted)' }}><strong className="white" style={{ marginRight: 6 }}>Alignment:</strong> {data.alignment_summary}</div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="panel-card p-5 space-y-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-white">
-            <Target className="w-4 h-4 text-emerald-400" />
-            <span>Consensus & Alignment Breakdown</span>
-          </div>
-
-          <div className="p-3 bg-[#141414] border border-[#2c2c2c] rounded-md text-xs text-[#f0f6fc]">
-            <strong>Consensus Summary:</strong> {data.consensus_summary}
-          </div>
-
-          <div className="p-3 bg-[#141414] border border-[#2c2c2c] rounded-md text-xs text-[#8b949e]">
-            <strong className="text-white">Alignment Summary:</strong> {data.alignment_summary}
-          </div>
-        </div>
-
-        <div className="panel-card p-5 space-y-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-white">
-            <Flame className="w-4 h-4 text-amber-400" />
-            <span>Surprise Score Heatmap</span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            {Object.entries(data.heatmap_data).map(([key, val]) => (
-              <div key={key} className="p-3 bg-[#141414] border border-[#2c2c2c] rounded-md flex items-center justify-between">
-                <span className="text-xs text-[#8b949e] font-medium">{key}</span>
-                <span className="text-sm font-bold text-amber-400 mono">{val}</span>
-              </div>
-            ))}
-          </div>
+      <div className="card view-stack" style={{ gap: 14 }}>
+        <div className="section-title"><Flame size={15} color="var(--accent-amber)" /> Surprise Heatmap</div>
+        <div className="grid-2" style={{ gap: 10 }}>
+          {Object.entries(data.heatmap_data).map(([key, val]) => (
+            <div key={key} className="card" style={{ padding: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span className="muted" style={{ fontSize: 11, fontWeight: 500 }}>{key}</span>
+              <span className="amber mono" style={{ fontSize: 14, fontWeight: 700 }}>{val}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
-  );
-};
+  </div>
+);

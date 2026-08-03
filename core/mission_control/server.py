@@ -1,13 +1,16 @@
 """FastAPI server for Mission Control Platform.
 
-Provides HTTP GET endpoints and a WebSocket streaming endpoint.
+Provides HTTP GET endpoints, a WebSocket streaming endpoint,
+and serves compiled static frontend assets.
 """
 
 from __future__ import annotations
 
+from pathlib import Path
 from fastapi import FastAPI, WebSocket
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from core.mission_control.engine import MissionControlEngine
 from core.mission_control.api import MissionControlAPI
@@ -18,10 +21,10 @@ api = engine.api  # MissionControlAPI instance
 
 app = FastAPI(title="FIOS Mission Control API", version="1.0")
 
-# Allow the Vite dev server and any localhost origins
+# Allow origins
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -88,10 +91,20 @@ async def alerts():
     return JSONResponse(content=[model_to_json(a) for a in api.get_alerts()])
 
 
-# WebSocket endpoint for live updates (broadcast snapshot on connect)
+# WebSocket endpoint for live updates
 @app.websocket("/ws")
 async def websocket_endpoint(ws: WebSocket):
     await ws.accept()
     snapshot = await api.stream_websocket()
     await ws.send_json(model_to_json(snapshot))
     await ws.close()
+
+
+# Mount compiled frontend dist assets if present
+dist_path = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if dist_path.exists():
+    app.mount("/assets", StaticFiles(directory=dist_path / "assets"), name="assets")
+
+    @app.get("/", response_class=FileResponse)
+    async def serve_index():
+        return FileResponse(dist_path / "index.html")

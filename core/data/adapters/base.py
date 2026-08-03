@@ -6,11 +6,15 @@ import abc
 from core.data.models import CanonicalMarketData, ProviderHealth
 
 
+from core.data.resilience import RateLimiter, RetryHandler
+
 class BaseDataAdapter(abc.ABC):
     """Universal interface for all external data providers."""
 
     def __init__(self) -> None:
         self.provider_name = self.__class__.__name__
+        self.rate_limiter = RateLimiter(rate_per_sec=2.0)
+        self.retry_handler = RetryHandler(max_retries=3)
 
     @abc.abstractmethod
     def connect(self) -> None:

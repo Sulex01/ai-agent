@@ -1,82 +1,54 @@
 import React from 'react';
-import { ResearchData } from '../types';
+import type { ResearchData } from '../types';
 import { BookOpen, FileText, Download, Sparkles } from 'lucide-react';
 
-interface Props {
-  data: ResearchData;
-}
+export const ResearchView: React.FC<{ data: ResearchData }> = ({ data }) => (
+  <div className="view-stack">
+    <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div>
+        <div className="section-title"><BookOpen size={16} color="var(--accent-purple)" /> Institutional Research Workspace</div>
+        <div className="muted" style={{ fontSize: 11, marginTop: 4 }}>Automated intelligence reports generated deterministically across all FIOS engines</div>
+      </div>
+      <button className="tag tag-blue" style={{ cursor: 'pointer', padding: '6px 12px', fontSize: 11 }}>
+        <Download size={13} style={{ marginRight: 6 }} /> Export All PDF
+      </button>
+    </div>
 
-export const ResearchView: React.FC<Props> = ({ data }) => {
-  return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between panel-card p-4">
-        <div>
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-purple-400" />
-            Institutional Research Workspace
-          </h2>
-          <p className="text-xs text-[#8b949e] mt-0.5">
-            Automated intelligence reports generated deterministically across all FIOS engines
-          </p>
-        </div>
-
-        <button className="flex items-center gap-1.5 bg-purple-600 hover:bg-purple-500 text-white px-3 py-1.5 rounded text-xs font-semibold shadow-md transition">
-          <Download className="w-3.5 h-3.5" />
-          <span>Export All PDF</span>
-        </button>
+    <div className="grid-2">
+      <div className="card view-stack" style={{ gap: 10 }}>
+        <div className="section-title emerald mono" style={{ fontSize: 11 }}><Sparkles size={13} /> Morning Brief</div>
+        <p className="white" style={{ fontSize: 12, lineHeight: 1.6 }}>{data.morning_brief}</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="panel-card p-5 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider mono">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Morning Brief</span>
-          </div>
-          <p className="text-xs text-white leading-relaxed">{data.morning_brief}</p>
-        </div>
-
-        <div className="panel-card p-5 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-blue-400 uppercase tracking-wider mono">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Executive Brief</span>
-          </div>
-          <p className="text-xs text-white leading-relaxed">{data.executive_brief}</p>
-        </div>
-
-        <div className="panel-card p-5 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider mono">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Weekly Outlook</span>
-          </div>
-          <p className="text-xs text-white leading-relaxed">{data.weekly_outlook}</p>
-        </div>
-
-        <div className="panel-card p-5 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-purple-400 uppercase tracking-wider mono">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Monthly Macro Outlook</span>
-          </div>
-          <p className="text-xs text-white leading-relaxed">{data.monthly_outlook}</p>
-        </div>
+      <div className="card view-stack" style={{ gap: 10 }}>
+        <div className="section-title blue mono" style={{ fontSize: 11 }}><Sparkles size={13} /> Executive Brief</div>
+        <p className="white" style={{ fontSize: 12, lineHeight: 1.6 }}>{data.executive_brief}</p>
       </div>
 
-      <div className="panel-card p-5 space-y-3">
-        <div className="text-xs font-semibold text-[#8b949e] uppercase tracking-wider mono">
-          Available Intelligence Artifacts
-        </div>
+      <div className="card view-stack" style={{ gap: 10 }}>
+        <div className="section-title amber mono" style={{ fontSize: 11 }}><Sparkles size={13} /> Weekly Outlook</div>
+        <p className="white" style={{ fontSize: 12, lineHeight: 1.6 }}>{data.weekly_outlook}</p>
+      </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {data.available_reports.map((rep, idx) => (
-            <div key={idx} className="p-3 bg-[#141414] border border-[#2c2c2c] rounded-md flex items-center justify-between">
-              <div className="flex items-center gap-2 overflow-hidden">
-                <FileText className="w-4 h-4 text-purple-400 shrink-0" />
-                <span className="text-xs text-white truncate font-medium">{rep}</span>
-              </div>
-              <Download className="w-3.5 h-3.5 text-[#8b949e] hover:text-white cursor-pointer" />
-            </div>
-          ))}
-        </div>
+      <div className="card view-stack" style={{ gap: 10 }}>
+        <div className="section-title purple mono" style={{ fontSize: 11 }}><Sparkles size={13} /> Monthly Macro Outlook</div>
+        <p className="white" style={{ fontSize: 12, lineHeight: 1.6 }}>{data.monthly_outlook}</p>
       </div>
     </div>
-  );
-};
+
+    <div className="card view-stack" style={{ gap: 12 }}>
+      <div className="card-label">Available Intelligence Artifacts</div>
+      <div className="grid-4" style={{ gap: 10 }}>
+        {data.available_reports.map((rep, i) => (
+          <div key={i} className="card" style={{ padding: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-panel)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, overflow: 'hidden' }}>
+              <FileText size={14} color="var(--accent-purple)" style={{ flexShrink: 0 }} />
+              <span className="white" style={{ fontSize: 11, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{rep}</span>
+            </div>
+            <Download size={13} className="muted" style={{ cursor: 'pointer', flexShrink: 0 }} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+);

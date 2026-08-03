@@ -1,61 +1,50 @@
 import React from 'react';
-import { RegimeData } from '../types';
-import { Sliders, Shield, History, Activity } from 'lucide-react';
+import type { RegimeData } from '../types';
 
-interface Props {
-  data: RegimeData;
-}
-
-export const RegimeView: React.FC<Props> = ({ data }) => {
-  return (
-    <div className="space-y-6">
-      {/* Large Gauge & Active State Header */}
-      <div className="panel-card p-6 bg-gradient-to-r from-[#141414] via-[#1b1b1b] to-[#141414]">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="text-xs font-semibold text-amber-400 tracking-wider uppercase mono">
-              Primary Macro Regime State
-            </div>
-            <div className="text-3xl font-extrabold text-white mono">{data.economic_regime}</div>
-            <p className="text-xs text-[#8b949e] max-w-xl">{data.forecast_summary}</p>
+export const RegimeView: React.FC<{ data: RegimeData }> = ({ data }) => (
+  <div className="view-stack">
+    {/* Hero banner */}
+    <div className="card" style={{ background: 'linear-gradient(135deg, #141414, #1b1b1b, #141414)', padding: 28 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 20 }}>
+        <div>
+          <div className="amber mono" style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 6 }}>
+            Primary Macro Regime State
           </div>
+          <div className="white mono" style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.1 }}>{data.economic_regime}</div>
+          <div className="muted" style={{ fontSize: 12, marginTop: 8, maxWidth: 520 }}>{data.forecast_summary}</div>
+        </div>
 
-          <div className="flex items-center gap-6">
-            <div className="text-center p-3 bg-[#0a0a0a] border border-[#2c2c2c] rounded-lg">
-              <div className="text-[10px] text-[#8b949e] uppercase font-bold mono">Transition Risk</div>
-              <div className="text-2xl font-bold text-red-400 mono">{data.transition_probability}%</div>
-            </div>
-
-            <div className="text-center p-3 bg-[#0a0a0a] border border-[#2c2c2c] rounded-lg">
-              <div className="text-[10px] text-[#8b949e] uppercase font-bold mono">Historical Match</div>
-              <div className="text-sm font-bold text-emerald-400 mono mt-1">{data.historical_match}</div>
-            </div>
+        <div style={{ display: 'flex', gap: 16 }}>
+          <div className="card" style={{ textAlign: 'center', padding: '12px 20px', background: 'var(--bg-main)' }}>
+            <div className="muted mono" style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>Transition Risk</div>
+            <div className="red mono" style={{ fontSize: 26, fontWeight: 800 }}>{data.transition_probability}%</div>
           </div>
-        </div>
-      </div>
-
-      {/* Grid Matrix of Sub-regimes */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="panel-card p-4">
-          <div className="text-xs text-[#8b949e] font-medium mb-1">Inflation Regime</div>
-          <div className="text-base font-bold text-amber-400 mono">{data.inflation_regime}</div>
-        </div>
-
-        <div className="panel-card p-[#10px] p-4">
-          <div className="text-xs text-[#8b949e] font-medium mb-1">Liquidity State</div>
-          <div className="text-base font-bold text-blue-400 mono">{data.liquidity_state}</div>
-        </div>
-
-        <div className="panel-card p-4">
-          <div className="text-xs text-[#8b949e] font-medium mb-1">Monetary Policy</div>
-          <div className="text-base font-bold text-emerald-400 mono">{data.monetary_policy}</div>
-        </div>
-
-        <div className="panel-card p-4">
-          <div className="text-xs text-[#8b949e] font-medium mb-1">Risk Appetite</div>
-          <div className="text-base font-bold text-purple-400 mono">{data.risk_appetite}</div>
+          <div className="card" style={{ textAlign: 'center', padding: '12px 20px', background: 'var(--bg-main)' }}>
+            <div className="muted mono" style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>Historical Match</div>
+            <div className="emerald mono" style={{ fontSize: 13, fontWeight: 700, marginTop: 4 }}>{data.historical_match}</div>
+          </div>
         </div>
       </div>
     </div>
-  );
-};
+
+    {/* Sub-regime grid */}
+    <div className="grid-4">
+      <div className="card">
+        <div className="card-label">Inflation Regime</div>
+        <div className="card-value-med amber">{data.inflation_regime}</div>
+      </div>
+      <div className="card">
+        <div className="card-label">Liquidity State</div>
+        <div className="card-value-med blue">{data.liquidity_state}</div>
+      </div>
+      <div className="card">
+        <div className="card-label">Monetary Policy</div>
+        <div className="card-value-med emerald">{data.monetary_policy}</div>
+      </div>
+      <div className="card">
+        <div className="card-label">Risk Appetite</div>
+        <div className="card-value-med purple">{data.risk_appetite}</div>
+      </div>
+    </div>
+  </div>
+);

@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { NavView } from './types';
+import type { NavView } from './types';
 import { TopNav } from './components/TopNav';
 import { Sidebar } from './components/Sidebar';
+import { BottomNav } from './components/BottomNav';
+
 import { ExecutiveView } from './components/ExecutiveView';
 import { MacroView } from './components/MacroView';
 import { ExpectationsView } from './components/ExpectationsView';
@@ -28,7 +30,7 @@ import {
 
 export const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<NavView>('executive');
-  const [isConnected, setIsConnected] = useState<boolean>(false);
+  const [isConnected, setIsConnected] = useState(false);
 
   const [execData, setExecData] = useState(initialExecutiveData);
   const [macroData, setMacroData] = useState(initialMacroData);
@@ -42,7 +44,6 @@ export const App: React.FC = () => {
   const [researchData, setResearchData] = useState(initialResearchData);
 
   useEffect(() => {
-    // Attempt connecting to FastAPI backend via Vite proxy (/api → localhost:8000)
     const fetchData = async () => {
       try {
         const [execRes, macroRes, expRes, regimeRes, crossRes, decisionRes, calRes, valRes, portRes, researchRes] =
@@ -82,13 +83,13 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col font-sans">
+    <div className="mc-root">
       <TopNav currentRegime={regimeData.economic_regime} isConnected={isConnected} />
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="mc-body">
         <Sidebar currentView={currentView} onSelectView={setCurrentView} />
 
-        <main className="flex-1 overflow-y-auto p-6 bg-[#0a0a0a]">
+        <main className="main-workspace">
           {currentView === 'executive' && <ExecutiveView data={execData} />}
           {currentView === 'macro' && <MacroView data={macroData} />}
           {currentView === 'expectations' && <ExpectationsView data={expData} />}
@@ -101,6 +102,9 @@ export const App: React.FC = () => {
           {currentView === 'research' && <ResearchView data={researchData} />}
         </main>
       </div>
+
+      {/* Bottom Bar: Timeline, Alerts, Portfolio, Research */}
+      <BottomNav currentView={currentView} onSelectView={setCurrentView} />
     </div>
   );
 };
